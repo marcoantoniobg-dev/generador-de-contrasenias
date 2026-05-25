@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generador de Contraseñas</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <main class="main">
+    <section class="card" aria-label="Generador de contraseñas">
+      <header class="card__header">
+        <h1 class="card__title">Generador de Contraseñas</h1>
+        <p class="card__subtitle">Crea contraseñas seguras al instante</p>
+      </header>
+
+      <div class="password-display">
+        <div class="password-display__wrapper">
+          <output id="password-output" class="password-display__text" aria-live="polite" aria-label="Contraseña generada">
+            Tu contraseña aparecerá aquí
+          </output>
+          <div class="password-display__actions">
+            <button type="button" id="btn-toggle-visibility" class="btn-icon" aria-label="Mostrar contraseña" title="Mostrar / ocultar">
+              <svg id="icon-eye" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg id="icon-eye-off" class="icon icon--hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+            <button type="button" id="btn-copy" class="btn-icon" aria-label="Copiar contraseña" title="Copiar al portapapeles">
+              <svg id="icon-copy" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <svg id="icon-check" class="icon icon--hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
+      </div>
+
+      <div class="strength">
+        <div class="strength__bar-group" aria-hidden="true">
+          <span class="strength__bar" id="strength-bar-1"></span>
+          <span class="strength__bar" id="strength-bar-2"></span>
+          <span class="strength__bar" id="strength-bar-3"></span>
+          <span class="strength__bar" id="strength-bar-4"></span>
+        </div>
+        <span id="strength-label" class="strength__label" aria-live="polite"></span>
+      </div>
+
+      <form class="options" id="options-form" novalidate>
+        <fieldset class="options__fieldset">
+          <legend class="options__legend">Longitud: <span id="length-value">16</span></legend>
+          <div class="slider-wrapper">
+            <span class="slider-min">4</span>
+            <input
+              type="range"
+              id="length-slider"
+              class="slider"
+              min="4"
+              max="64"
+              value="16"
+              aria-label="Longitud de la contraseña"
+            />
+            <span class="slider-max">64</span>
+          </div>
+        </fieldset>
+
+        <fieldset class="options__fieldset">
+          <legend class="options__legend">Incluir caracteres</legend>
+          <div class="options__checks">
+            <label class="option-check">
+              <input type="checkbox" id="opt-uppercase" checked />
+              <span class="option-check__box" aria-hidden="true"></span>
+              <span class="option-check__label">Mayúsculas <em>(A–Z)</em></span>
+            </label>
+            <label class="option-check">
+              <input type="checkbox" id="opt-lowercase" checked />
+              <span class="option-check__box" aria-hidden="true"></span>
+              <span class="option-check__label">Minúsculas <em>(a–z)</em></span>
+            </label>
+            <label class="option-check">
+              <input type="checkbox" id="opt-numbers" checked />
+              <span class="option-check__box" aria-hidden="true"></span>
+              <span class="option-check__label">Números <em>(0–9)</em></span>
+            </label>
+            <label class="option-check">
+              <input type="checkbox" id="opt-symbols" />
+              <span class="option-check__box" aria-hidden="true"></span>
+              <span class="option-check__label">Especiales <em>(!@#$…)</em></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <p id="options-error" class="options__error" role="alert" aria-live="assertive"></p>
+
+        <button type="submit" class="btn-generate" id="btn-generate">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+          Generar contraseña
+        </button>
+      </form>
+    </section>
+  </main>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
